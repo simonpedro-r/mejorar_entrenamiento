@@ -2,9 +2,13 @@
 
 Aplicación web personal para registrar entrenamientos de rugby, seguir una meta semanal y ver cómo cambia la carga de una semana a otra.
 
-No hay que instalar nada, no pide cuenta y funciona sin conexión.
+**[Abrir la app](https://simonpedro-r.github.io/mejorar_entrenamiento/)**
 
-## Cómo abrirla
+No hay que instalar nada ni crear una cuenta.
+
+## Usarla sin conexión
+
+También puedes tenerla en tu computadora. Esa copia guarda sus datos aparte de los de la versión en línea.
 
 1. Descarga el proyecto con **Code > Download ZIP** y descomprímelo, o clónalo:
 
