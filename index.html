@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis entrenamientos de rugby</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>Mis entrenamientos de rugby</h1>
+        <label class="goal">Meta semanal
+          <input id="goal" type="number" min="1" max="14" step="1"> sesiones
+        </label>
+      </div>
+
+      <!-- La pelota avanza hacia la línea de try con cada sesión de la semana. -->
+      <div class="field" id="field" role="progressbar" aria-label="Avance de la meta semanal" aria-valuemin="0">
+        <div class="run">
+          <i></i><i></i><i></i>
+          <svg class="posts" viewBox="0 0 44 80" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0V80M38 0V80M6 48H38"/></svg>
+          <svg class="ball" viewBox="0 0 52 32" aria-hidden="true">
+            <path d="M1 16C9 4 18 1 26 1s17 3 25 15C43 28 34 31 26 31S9 28 1 16Z" fill="#ffffff"/>
+            <path d="M12 5.500Q17 16 12 26.500M40 5.500Q35 16 40 26.500M19 16H33M22 13V19M26 13V19M30 13V19" fill="none" stroke="#141112" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <p class="goal-note" id="goal-note"></p>
+
+      <section class="stats" aria-label="Resumen de esta semana">
+        <div class="stat">
+          <span class="stat-label">Sesiones esta semana</span>
+          <strong id="stat-sessions"></strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Tiempo</span>
+          <strong id="stat-minutes"></strong>
+          <small id="stat-minutes-diff"></small>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Carga</span>
+          <strong id="stat-load"></strong>
+          <small id="stat-load-diff"></small>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="columns">
+      <section class="panel">
+        <h2 id="form-title">Registrar entrenamiento</h2>
+        <form id="form">
+          <label>Fecha <input id="date" type="date" required></label>
+          <label>Tipo <select id="type" required></select></label>
+          <label>Duración (minutos)
+            <input id="minutes" type="number" min="1" max="600" step="1" required placeholder="90">
+          </label>
+          <label for="effort">Esfuerzo <span><output id="effort-value" for="effort">6</output> de 10</span></label>
+          <input id="effort" type="range" min="1" max="10" value="6">
+          <label>Notas
+            <textarea id="notes" rows="3" maxlength="500" placeholder="Tackles, scrum, pases, molestias…"></textarea>
+          </label>
+          <div class="actions">
+            <button class="primary" id="submit">Guardar</button>
+            <button type="button" id="cancel" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Últimas 8 semanas</h2>
+          <select id="metric" aria-label="Medida del gráfico">
+            <option value="load">Carga</option>
+            <option value="minutes">Minutos</option>
+            <option value="sessions">Sesiones</option>
+          </select>
+        </div>
+        <div id="chart"></div>
+        <p class="hint">Carga = minutos × esfuerzo. Un salto brusco de una semana a otra es señal para bajar el ritmo.</p>
+        <details>
+          <summary>Ver como tabla</summary>
+          <table>
+            <thead><tr><th>Semana del</th><th>Sesiones</th><th>Minutos</th><th>Carga</th></tr></thead>
+            <tbody id="week-table"></tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Historial</h2>
+        <select id="filter" aria-label="Filtrar por tipo"></select>
+      </div>
+      <ul id="history"></ul>
+      <p id="empty" class="hint"></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Tus datos se guardan solo en este navegador. Descarga una copia de vez en cuando.</p>
+    <div class="actions">
+      <button id="export">Descargar copia</button>
+      <button id="import">Restaurar copia</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </footer>
+  <p id="message" role="status"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
