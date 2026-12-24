@@ -42,6 +42,16 @@ function loadState() {
 
 // Solo cambia el estado en memoria si se pudo guardar.
 function commit(next) {
+  if (locked) {
+    showMessage('Espera a que carguen los entrenamientos de tu cuenta.');
+    return false;
+  }
+  if (cloud) {
+    pushToCloud(state, next);
+    state = next;
+    render();
+    return true;
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch (error) {
@@ -260,7 +270,8 @@ function renderHistory() {
   }));
 
   $('empty').hidden = sessions.length > 0;
-  $('empty').textContent = state.sessions.length
+  $('empty').textContent = locked ? (['error', 'offline'].includes(accountState) ? 'Tus entrenamientos no están disponibles ahora.' : 'Cargando tus entrenamientos…')
+    : state.sessions.length
     ? 'No hay entrenamientos de este tipo.'
     : 'Todavía no hay entrenamientos. Registra el primero en el formulario.';
 }
@@ -305,7 +316,8 @@ $('form').addEventListener('submit', (event) => {
     effort: Number($('effort').value),
     notes: $('notes').value.trim(),
   };
-  const sessions = editingId
+  // Si se eliminó en otro dispositivo mientras se editaba, se vuelve a agregar.
+  const sessions = state.sessions.some((s) => s.id === editingId)
     ? state.sessions.map((s) => (s.id === editingId ? session : s))
     : [...state.sessions, session];
   if (!commit({ ...state, sessions })) return;
@@ -324,7 +336,7 @@ $('filter').addEventListener('change', renderHistory);
 $('goal').addEventListener('change', () => {
   const goal = Number($('goal').value);
   if (isValidGoal(goal)) {
-    commit({ ...state, goal });
+    if (!commit({ ...state, goal })) $('goal').value = state.goal;
   } else {
     $('goal').value = state.goal;
     showMessage('La meta debe ser un número entero entre 1 y 14.');
@@ -334,6 +346,10 @@ $('goal').addEventListener('change', () => {
 // ---------- Copia de seguridad ----------
 
 $('export').addEventListener('click', () => {
+  if (locked) {
+    showMessage('Espera a que carguen los entrenamientos de tu cuenta.');
+    return;
+  }
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
   const link = el('a');
   link.href = url;
@@ -369,7 +385,9 @@ $('import-file').addEventListener('change', async () => {
 $('type').append(...TYPES.map((t) => new Option(t, t)));
 $('filter').append(new Option('Todos los tipos', ''), ...TYPES.map((t) => new Option(t, t)));
 resetForm();
+if (locked) state = { goal: 3, sessions: [] };
 render();
+startAccount();
 
 let resizeTimer;
 window.addEventListener('resize', () => {
@@ -379,6 +397,10 @@ window.addEventListener('resize', () => {
 // Mantiene sincronizadas dos pestañas abiertas.
 window.addEventListener('storage', (event) => {
   if (event.key !== STORAGE_KEY) return;
+  if (cloud || locked) {
+    if (accountState === 'in') renderAccount();
+    return;
+  }
   state = loadState();
   render();
 });

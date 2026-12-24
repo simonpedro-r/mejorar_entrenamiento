@@ -4,11 +4,11 @@ Aplicación web personal para registrar entrenamientos de rugby, seguir una meta
 
 **[Abrir la app](https://simonpedro-r.github.io/mejorar_entrenamiento/)**
 
-No hay que instalar nada ni crear una cuenta.
+No hay que instalar nada. Puedes usarla sin cuenta, o entrar con Google para ver los mismos entrenamientos en todos tus dispositivos.
 
-## Usarla sin conexión
+## Usarla desde tu computadora
 
-También puedes tenerla en tu computadora. Esa copia guarda sus datos aparte de los de la versión en línea.
+Esta copia funciona sin conexión y sin cuenta, y guarda sus datos aparte de los de la versión en línea.
 
 1. Descarga el proyecto con **Code > Download ZIP** y descomprímelo, o clónalo:
 
@@ -16,7 +16,7 @@ También puedes tenerla en tu computadora. Esa copia guarda sus datos aparte de 
    git clone https://github.com/simonpedro-r/mejorar_entrenamiento.git
    ```
 
-2. Abre `index.html` con doble clic. Los tres archivos deben estar en la misma carpeta.
+2. Abre `index.html` con doble clic. Los archivos deben estar en la misma carpeta.
 
 ## Cómo se usa
 
@@ -38,7 +38,11 @@ Sirve para comparar semanas: un salto brusco de una a otra es señal para bajar 
 
 ## Dónde se guardan los datos
 
-Solo en el navegador donde abres la app (`localStorage`). No se envían a ningún servidor ni se sincronizan entre dispositivos, y se pierden si borras los datos del navegador.
+**Sin cuenta:** solo en el navegador donde abres la app (`localStorage`). Se pierden si borras los datos del navegador.
+
+**Con tu cuenta de Google:** en Firebase (Cloud Firestore), y se sincronizan entre tus dispositivos. Cada persona solo puede leer y cambiar sus propios datos. Si te quedas sin conexión con la app abierta, los cambios se suben al reconectar.
+
+La primera vez que entras, el botón **Subir entrenamientos de este navegador** pasa a tu cuenta los que ya tenías.
 
 Usa **Descargar copia** de vez en cuando para guardar un respaldo `.json`. Con **Restaurar copia** lo recuperas; esto reemplaza los entrenamientos y la meta que haya en ese momento.
 
@@ -48,8 +52,9 @@ Los tipos de entrenamiento están en la lista `TYPES`, al inicio de `app.js`. Si
 
 ## Tecnología
 
-HTML, CSS y JavaScript, sin dependencias ni pasos de compilación. Se adapta al modo claro u oscuro del sistema.
+HTML, CSS y JavaScript, sin pasos de compilación. La cuenta y la sincronización usan el SDK web de Firebase. Se adapta al modo claro u oscuro del sistema.
 
 - `index.html`: estructura de la página
 - `styles.css`: diseño
 - `app.js`: datos, gráfico e historial
+- `cuenta.js`: inicio de sesión y sincronización
