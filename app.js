@@ -145,6 +145,7 @@ function render() {
   renderStats(weeks);
   renderChart(weeks);
   renderHistory();
+  renderProgress();
 }
 
 function renderStats(weeks) {
@@ -320,8 +321,9 @@ $('form').addEventListener('submit', (event) => {
   const sessions = state.sessions.some((s) => s.id === editingId)
     ? state.sessions.map((s) => (s.id === editingId ? session : s))
     : [...state.sessions, session];
+  const before = progressSnapshot();
   if (!commit({ ...state, sessions })) return;
-  showMessage(editingId ? 'Cambios guardados' : 'Entrenamiento guardado');
+  if (!celebrate(before)) showMessage(editingId ? 'Cambios guardados' : 'Entrenamiento guardado');
   resetForm();
 });
 
@@ -375,7 +377,7 @@ $('import-file').addEventListener('change', async () => {
   }
   if (state.sessions.length && !confirm(`La copia tiene ${data.sessions.length} entrenamientos y reemplazará los ${state.sessions.length} actuales. ¿Continuar?`)) return;
   const sessions = data.sessions.map(({ date, type, minutes, effort, notes }) => ({ id: newId(), date, type, minutes, effort, notes }));
-  if (!commit({ goal: data.goal, sessions })) return;
+  if (!commit({ goal: data.goal, sessions, ...mergeRecords(state, data) })) return;
   resetForm();
   showMessage('Copia restaurada');
 });
@@ -385,6 +387,7 @@ $('import-file').addEventListener('change', async () => {
 $('type').append(...TYPES.map((t) => new Option(t, t)));
 $('filter').append(new Option('Todos los tipos', ''), ...TYPES.map((t) => new Option(t, t)));
 resetForm();
+initGame();
 if (locked) state = { goal: 3, sessions: [] };
 render();
 startAccount();

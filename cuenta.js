@@ -78,9 +78,9 @@ function openAccount(user) {
     renderAccount();
   }, accountFailed);
   const stopSettings = onSnapshot(cloud.settings, (snap) => {
-    const goal = snap.data()?.goal;
+    const { goal, best, mini } = snap.data() || {};
     cloud.hasGoal = isValidGoal(goal);
-    if (cloud.hasGoal) replaceState({ ...state, goal });
+    replaceState({ ...state, goal: cloud.hasGoal ? goal : state.goal, best: isValidBest(best) ? best : 0, mini: cleanMini(mini) });
   }, accountFailed);
   cloud.stop = () => { stopSessions(); stopSettings(); };
 }
@@ -108,7 +108,7 @@ function accountFailed(error) {
 
 // Muestra datos que llegan de la cuenta solo si son distintos, para no perder el foco.
 function replaceState(next) {
-  const flat = (s) => JSON.stringify([locked, s.goal, cleanSessions(s.sessions).sort((a, b) => (a.id < b.id ? -1 : 1))]);
+  const flat = (s) => JSON.stringify([locked, s.goal, s.best || 0, cleanMini(s.mini), cleanSessions(s.sessions).sort((a, b) => (a.id < b.id ? -1 : 1))]);
   const changed = flat(state) !== flat(next) || locked !== replaceState.locked;
   replaceState.locked = locked;
   state = next;
@@ -125,7 +125,11 @@ function pushToCloud(before, after) {
     old.delete(s.id);
   }
   for (const id of old.keys()) ops.push((b) => b.delete(doc(cloud.sessions, id)));
-  if (before.goal !== after.goal) ops.push((b) => b.set(cloud.settings, { goal: after.goal }));
+  const settings = {};
+  if (before.goal !== after.goal) settings.goal = after.goal;
+  if ((before.best || 0) !== (after.best || 0)) settings.best = after.best || 0;
+  if (JSON.stringify(cleanMini(before.mini)) !== JSON.stringify(cleanMini(after.mini))) settings.mini = cleanMini(after.mini);
+  if (Object.keys(settings).length) ops.push((b) => b.set(cloud.settings, settings, { merge: true }));
 
   const commits = [];
   for (let i = 0; i < ops.length; i += 400) {
@@ -145,7 +149,7 @@ async function uploadLocal() {
   const local = loadState();
   const have = new Set(state.sessions.map((s) => s.id));
   const goal = !cloud.hasGoal && isValidGoal(local.goal) ? local.goal : state.goal;
-  if (!commit({ goal, sessions: [...state.sessions, ...cleanSessions(local.sessions).filter((s) => !have.has(s.id))] })) return;
+  if (!commit({ goal, ...mergeRecords(state, local), sessions: [...state.sessions, ...cleanSessions(local.sessions).filter((s) => !have.has(s.id))] })) return;
   showMessage('Subiendo los entrenamientos a tu cuenta');
   try { await cloud.lastSave; } catch { return; }
   localStorage.removeItem(STORAGE_KEY);

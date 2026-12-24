@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mis entrenamientos de rugby</title>
   <!-- Sube el número de versión al cambiar estos archivos, para que el navegador no use los anteriores. -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="hero">
@@ -28,7 +28,30 @@
           </svg>
         </div>
       </div>
-      <p class="goal-note" id="goal-note"></p>
+      <div class="idle-row" id="idle-row">
+        <p class="goal-note" id="goal-note"></p>
+        <div class="games" role="group" aria-label="Juegos">
+          <button class="play" data-game="partido">Partido</button>
+          <button class="play" data-game="scrum">Scrum</button>
+          <button class="play" data-game="lineout">Line-out</button>
+          <button class="play" data-game="palos">Patada a los palos</button>
+        </div>
+      </div>
+
+      <div id="game" hidden>
+        <div class="hud">
+          <span>Puntos <b id="hud-score">0</b></span>
+          <span>Vidas <b id="hud-lives">0</b></span>
+          <span>Récord <b id="hud-best">0</b></span>
+          <button id="quit">Salir</button>
+        </div>
+        <canvas id="canvas" tabindex="0" aria-label="Juego de rugby. Espacio para la acción, flechas arriba y abajo para esquivar en el partido, Escape para salir."></canvas>
+        <div class="idle-row">
+          <p class="goal-note" id="game-note" role="status"></p>
+          <button id="again" class="play" hidden>Jugar de nuevo</button>
+        </div>
+        <p class="game-tip">Empiezas con 3 vidas y ganas una más por cada entrenamiento de esta semana, hasta 6.</p>
+      </div>
 
       <section class="stats" aria-label="Resumen de esta semana">
         <div class="stat">
@@ -44,6 +67,11 @@
           <span class="stat-label">Carga</span>
           <strong id="stat-load"></strong>
           <small id="stat-load-diff"></small>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Racha</span>
+          <strong id="stat-streak"></strong>
+          <small id="stat-streak-note"></small>
         </div>
       </section>
     </div>
@@ -93,6 +121,14 @@
       </section>
     </div>
 
+    <section class="panel" id="badges-panel">
+      <div class="panel-head">
+        <h2>Logros</h2>
+        <span class="hint" id="badge-count"></span>
+      </div>
+      <ul id="badges"></ul>
+    </section>
+
     <section class="panel">
       <div class="panel-head">
         <h2>Historial</h2>
@@ -113,7 +149,10 @@
   </footer>
   <p id="message" role="status"></p>
 
-  <script src="cuenta.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="cuenta.js?v=3"></script>
+  <script src="logros.js?v=3"></script>
+  <script src="minijuegos.js?v=3"></script>
+  <script src="juego.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

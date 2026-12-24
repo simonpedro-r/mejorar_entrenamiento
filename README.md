@@ -30,6 +30,21 @@ Esta copia funciona sin conexión y sin cuenta, y guarda sus datos aparte de los
 
 Las semanas van de lunes a domingo.
 
+## Los juegos
+
+Se juegan en la cancha, con el dedo, el mouse o la barra espaciadora.
+
+- **Partido:** esquiva a los rivales moviendo el dedo, el mouse o las flechas ↑ ↓ hasta el try (+5) y patea la conversión (+2). La botella te hace imparable por unos segundos.
+- **Scrum:** espera el "¡Ya!" y toca cuando la aguja pase por la zona naranja para empujar. Si te adelantas, es falta.
+- **Line-out:** mira si la tiran baja, media o alta y salta en el momento justo para atraparla.
+- **Patada a los palos:** el primer toque fija la dirección y el segundo, la fuerza. Cada acierto te aleja unos metros y luego aparece el viento.
+
+Empiezas con 3 vidas y ganas una más por cada entrenamiento de la semana, hasta 6. Cada juego tiene su propio récord, que se guarda junto con tus entrenamientos.
+
+## Racha y logros
+
+La racha cuenta las semanas seguidas en que cumpliste la meta, calculada con la meta actual. De los 11 logros, 7 se consiguen entrenando y 4 en los juegos.
+
 ## Qué es la carga
 
 Carga = minutos × esfuerzo. Por ejemplo, 90 minutos con esfuerzo 6 son 540.
@@ -58,3 +73,6 @@ HTML, CSS y JavaScript, sin pasos de compilación. La cuenta y la sincronizació
 - `styles.css`: diseño
 - `app.js`: datos, gráfico e historial
 - `cuenta.js`: inicio de sesión y sincronización
+- `juego.js`: motor de los juegos y el partido
+- `minijuegos.js`: monitos, scrum, line-out y patada a los palos
+- `logros.js`: racha, logros y celebraciones

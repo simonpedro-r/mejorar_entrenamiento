@@ -88,10 +88,26 @@ h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
   transition: left .7s cubic-bezier(.2, .8, .2, 1);
 }
 .field.done .ball { left: calc(100% + 54px); }
-.goal-note { margin: 0; color: var(--white-soft); }
-.field.done + .goal-note { color: var(--white); font-weight: 600; }
+#field { cursor: pointer; }
+.idle-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; min-height: 48px; }
+.games { display: flex; flex-wrap: wrap; gap: 8px; }
+.play { padding: 9px 22px; background: var(--white); border-color: var(--white); color: var(--club); font-family: var(--display); font-size: 1.1875rem; font-weight: 700; }
+.play:hover { background: var(--white-soft); border-color: var(--white-soft); }
 
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+/* ---------- Juego ---------- */
+#game { margin-top: 24px; }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-bottom: 10px; color: var(--white-soft); }
+.hud b { margin-left: 4px; color: var(--white); font: 700 1.625rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.hud button { margin-left: auto; background: transparent; border-color: var(--white-soft); color: var(--white); }
+#canvas { display: block; width: 100%; height: clamp(280px, 32vw, 360px); margin-bottom: 8px; border: 2px solid var(--white); touch-action: none; cursor: crosshair; }
+.game-tip { margin: 4px 0 0; color: var(--white-soft); font-size: .875rem; }
+.confetti { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: 0; width: 9px; height: 15px; }
+
+.goal-note { margin: 0; color: var(--white-soft); }
+.field.done + .idle-row .goal-note { color: var(--white); font-weight: 600; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
 .stat { display: flex; flex-direction: column; }
 .stat strong { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; }
 .stat-label, .stat small { color: var(--white-soft); font-size: .9375rem; }
@@ -164,6 +180,21 @@ th, td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--lin
 th:first-child, td:first-child { text-align: left; }
 summary { cursor: pointer; font-size: .9375rem; }
 
+/* ---------- Logros ---------- */
+#badges-panel { margin-bottom: 20px; }
+#badges-panel .hint { font-size: 1rem; }
+#badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px 24px; list-style: none; margin: 18px 0 0; padding: 0; }
+.badge { display: flex; align-items: center; gap: 14px; }
+.badge svg { flex: none; width: 60px; }
+.badge path { fill: var(--field); stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 3; }
+.badge text { fill: var(--muted); font: 700 22px var(--display); }
+.badge.on path { fill: var(--club); stroke: var(--club-hover); stroke-dasharray: none; }
+.badge.on text { fill: var(--white); }
+.badge strong, .badge span, .badge small { display: block; line-height: 1.35; }
+.badge span { font-size: .9375rem; }
+.badge small { color: var(--muted); font-size: .875rem; }
+.badge.on small { color: var(--accent); font-weight: 600; }
+
 /* ---------- Historial ---------- */
 #history { list-style: none; margin: 12px 0 0; padding: 0; }
 #history li {
@@ -206,6 +237,7 @@ footer.wrap { padding-top: 24px; padding-bottom: 72px; color: var(--muted); font
 #message:empty { display: none; }
 
 @media (max-width: 800px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .columns { grid-template-columns: minmax(0, 1fr); }
   #history li { grid-template-columns: 60px minmax(0, 1fr); align-items: start; }
   #history li > :nth-child(n + 3) { grid-column: 2; }
@@ -217,8 +249,9 @@ footer.wrap { padding-top: 24px; padding-bottom: 72px; color: var(--muted); font
   .posts { top: 10px; height: 64px; }
   .ball { width: 42px; }
   .field.done .ball { left: calc(100% + 40px); }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat:first-child { grid-column: 1 / -1; }
+  .stat strong { font-size: 2rem; }
+  .games { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .play { padding-left: 10px; padding-right: 10px; }
   .panel { padding: 20px 16px; }
   #chart svg { height: 260px; }
 }
